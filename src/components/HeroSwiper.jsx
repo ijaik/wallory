@@ -34,7 +34,7 @@ function HeroSwiper({
   };
   return (
     <div
-      className={`flex justify-center items-center ${mb} px-2.5 overflow-hidden h-[350px]`}
+      className={`flex justify-center items-center ${mb} px-2.5 overflow-hidden h-87.5`}
     >
       <Swiper
         spaceBetween={30}

@@ -28,7 +28,7 @@ const TabNavigationBar = ({
             <button
               key={name}
               className={`
-                flex items-center gap-[5px] p-2.5 m-1.25 rounded-full transition-all duration-250 ease-linear
+                flex items-center gap-1.25 p-2.5 m-1.25 rounded-full transition-all duration-250 ease-linear
                 sm:cursor-pointer hover:scale-105 text-nowrap text-center
                 ${
                   activeCategory === name

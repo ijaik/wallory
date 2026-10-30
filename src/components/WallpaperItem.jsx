@@ -12,7 +12,7 @@ const WallpaperItem = ({ photo }) => {
   };
   const aspectRatio = (photo.height / photo.width) * 100;
   return (
-    <div className="w-full inline-block p-[5px] sm:cursor-pointer group">
+    <div className="w-full inline-block p-1.25 sm:cursor-pointer group">
       <div className="relative" style={{ paddingTop: `${aspectRatio}%` }}>
         <SkeletonLoading isLoading={isLoading}>
           <img

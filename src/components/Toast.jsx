@@ -20,7 +20,7 @@ function Toast({ type, handleCloseToast, deferredPrompt, handleInstallClick }) {
   return (
     <div
       ref={containerRef}
-      className="fixed top-[82px] right-5 left-5 sm:left-auto transition-transform duration-250 ease-out z-50"
+      className="fixed top-20.5 right-5 left-5 sm:left-auto transition-transform duration-250 ease-out z-50"
       onClick={handleCloseToast}
     >
       <div

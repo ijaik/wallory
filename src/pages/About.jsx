@@ -2,6 +2,8 @@ import { Link } from "react-router";
 import Footer from "../components/Footer";
 import { useEffect } from "react";
 import { gsap } from "gsap";
+import { FaGithub, FaCamera } from "react-icons/fa";
+import { FiExternalLink } from "react-icons/fi";
 function About() {
   useEffect(() => {
     const tl = gsap.timeline();
@@ -12,6 +14,12 @@ function About() {
     )
       .fromTo(
         ".unsplash-credit",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+        "-=0.4"
+      )
+      .fromTo(
+        ".creator-links",
         { opacity: 0, y: 20 },
         { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
         "-=0.4"
@@ -50,6 +58,35 @@ function About() {
               </a>
               , the world’s leading platform for free, high-resolution photos.
             </p>
+          </div>
+          <div className="creator-links mt-8 flex flex-col items-center">
+            <p className="text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400 mb-3">
+              Created by Jai
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <a
+                href="https://github.com/ijaik"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white/80 px-4 py-2 text-sm font-medium text-gray-700 shadow-xs hover:border-indigo-500 hover:text-indigo-600 dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-indigo-400 dark:hover:text-indigo-400 transition-all duration-200"
+                aria-label="Visit Jai's GitHub profile"
+              >
+                <FaGithub className="text-lg" />
+                <span>GitHub</span>
+                <FiExternalLink className="text-xs opacity-60" />
+              </a>
+              <a
+                href="https://momented.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white/80 px-4 py-2 text-sm font-medium text-gray-700 shadow-xs hover:border-indigo-500 hover:text-indigo-600 dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-indigo-400 dark:hover:text-indigo-400 transition-all duration-200"
+                aria-label="Visit Momented photography website"
+              >
+                <FaCamera className="text-lg text-indigo-500 dark:text-indigo-400" />
+                <span>Photography</span>
+                <FiExternalLink className="text-xs opacity-60" />
+              </a>
+            </div>
           </div>
           <div className="action-buttons mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             <Link

@@ -24,7 +24,7 @@ const Wallpapers = React.memo(({ category }) => {
           </button>
         </div>
       ) : (
-        <div className="columns-1 gap-x-0 gap-y-0 p-[5px] w-full sm:columns-2 md:columns-3 lg:columns-4">
+        <div className="columns-1 gap-x-0 gap-y-0 p-1.25 w-full sm:columns-2 md:columns-3 lg:columns-4">
           {data.length > 0 ? (
             data.map((photo) => <WallpaperItem key={photo.id} photo={photo} />)
           ) : (

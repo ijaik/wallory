@@ -63,7 +63,7 @@ export default function Footer() {
         </span>
       ))}
       <footer
-        className="text-center flex flex-col items-center justify-center py-2.5 text-black gap-y-[5px] overflow-hidden dark:text-white"
+        className="text-center flex flex-col items-center justify-center py-2.5 text-black gap-y-1.25 overflow-hidden dark:text-white"
         aria-label="Wallory footer"
       >
         <p className="text-[20px]">

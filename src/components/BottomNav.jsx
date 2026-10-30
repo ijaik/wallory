@@ -75,9 +75,9 @@ function BottomNav() {
     toggleDarkMode();
   };
   return (
-    <nav className="bottom-nav fixed z-30 left-1/2 bottom-[25px] transform -translate-x-1/2 bg-indigo-500 dark:bg-indigo-950 rounded-full transition-all duration-250 ease-linear">
+    <nav className="bottom-nav fixed z-30 left-1/2 bottom-6.25 transform -translate-x-1/2 bg-indigo-500 dark:bg-indigo-950 rounded-full transition-all duration-250 ease-linear">
       <ul className="flex justify-evenly items-center">
-        <li className="py-[5px] px-[5vw] sm:px-[2.5vw]">
+        <li className="py-1.25 px-[5vw] sm:px-[2.5vw]">
           <NavLink to="/" className="cursor-default sm:cursor-pointer">
             {activeNav === "home" ? (
               <GoHomeFill className="text-[#ffffff] w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400" />
@@ -86,7 +86,7 @@ function BottomNav() {
             )}
           </NavLink>
         </li>
-        <li className="py-[5px] px-[5vw] sm:px-[2.5vw]">
+        <li className="py-1.25 px-[5vw] sm:px-[2.5vw]">
           <NavLink to="/explore" className="cursor-default sm:cursor-pointer">
             {activeNav === "explore" ? (
               <RiSearchFill className="text-[#ffffff] w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400" />
@@ -96,7 +96,7 @@ function BottomNav() {
           </NavLink>
         </li>
         <li
-          className="py-[5px] px-[5vw] sm:px-[2.5vw] transition-all duration-300 ease-in-out relative"
+          className="py-1.25 px-[5vw] sm:px-[2.5vw] transition-all duration-300 ease-in-out relative"
           onClick={handleToggle}
         >
           {isDarkMode ? (

@@ -8,7 +8,7 @@ function Card({ image, title, onClick }) {
   return (
     <div
       onClick={onClick}
-      className="m-2.5 grow shrink basis-[250px] flex justify-center items-center relative w-[500px] h-[250px] rounded-[10px] overflow-hidden sm:cursor-pointer"
+      className="m-2.5 grow shrink basis-62.5 flex justify-center items-center relative w-125 h-62.5 rounded-[10px] overflow-hidden sm:cursor-pointer"
     >
       <SkeletonLoading isLoading={isLoading}>
         {isLoading && (

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wallory.netlify.app/sitemap.xml
