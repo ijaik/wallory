@@ -1,113 +1,188 @@
+import { useRef } from "react";
 import { Link } from "react-router";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { FaGithub } from "react-icons/fa";
+import {
+  LuCamera,
+  LuDownload,
+  LuExternalLink,
+  LuSlidersHorizontal,
+  LuSparkles,
+} from "react-icons/lu";
+import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import { useEffect } from "react";
-import { gsap } from "gsap";
-import { FaGithub, FaCamera } from "react-icons/fa";
-import { FiExternalLink } from "react-icons/fi";
-function About() {
-  useEffect(() => {
-    const tl = gsap.timeline();
-    tl.fromTo(
-      [".about-title", ".about-description"],
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", stagger: 0.2 }
-    )
-      .fromTo(
-        ".unsplash-credit",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
-        "-=0.4"
-      )
-      .fromTo(
-        ".creator-links",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
-        "-=0.4"
-      )
-      .fromTo(
-        ".action-buttons",
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" },
-        "-=0.4"
-      );
-  }, []);
+import BottomNav from "../components/BottomNav";
+const CAPABILITIES = [
+  {
+    Icon: LuSparkles,
+    title: "Curated Discovery",
+    description:
+      "Browse Latest, Trending, Most Popular, or jump into any category and keyword.",
+  },
+  {
+    Icon: LuSlidersHorizontal,
+    title: "Live Studio Filters",
+    description:
+      "Tune brightness, contrast, saturation, blur, and presets directly in the browser.",
+  },
+  {
+    Icon: LuDownload,
+    title: "Ready to Download",
+    description:
+      "Export your customized wallpaper as a crisp JPEG or grab the full-resolution original.",
+  },
+];
+export default function About() {
+  const pageRef = useRef(null);
+  useGSAP(
+    () => {
+      gsap
+        .timeline({
+          defaults: {
+            ease: "power3.out",
+            duration: 0.45,
+            clearProps: "transform,opacity",
+          },
+        })
+        .from(".about-hero > *", { y: 14, opacity: 0, stagger: 0.06 })
+        .from(
+          ".about-capabilities > *",
+          { y: 16, opacity: 0, stagger: 0.07 },
+          "-=0.25",
+        )
+        .from(
+          ".about-creator > *",
+          { y: 16, opacity: 0, stagger: 0.07 },
+          "-=0.25",
+        );
+    },
+    { scope: pageRef },
+  );
   return (
-    <>
-      <main className="flex flex-col items-center justify-center min-h-screen bg-linear-to-b from-indigo-50 to-white px-4 py-16 sm:py-24 lg:px-12 dark:from-gray-900 dark:to-black transition-colors duration-300">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="about-title text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl lg:text-7xl dark:text-white">
+    <div ref={pageRef} className="min-h-dvh bg-canvas text-ink">
+      <Nav />
+      <main
+        id="main-content"
+        className="mx-auto max-w-4xl px-4 pt-5 sm:px-6 sm:pt-6"
+      >
+        <section className="about-hero border-b border-line pb-6">
+          <h1 className="font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">
             About Wallory
           </h1>
-          <p className="about-description mt-6 text-lg font-medium text-gray-600 sm:text-xl/8 dark:text-gray-300">
-            Wallory is your ultimate destination for discovering breathtaking
-            wallpapers from Unsplash. Browse diverse categories, search for
-            themes that inspire you, and customize your devices effortlessly
-            with high-quality images.
-          </p>
-          <div className="unsplash-credit mt-8 text-sm text-gray-500 dark:text-gray-400">
-            <p>
-              Powered by{" "}
-              <a
-                href="https://unsplash.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-indigo-600 hover:underline dark:text-indigo-400"
-                aria-label="Visit Unsplash website"
-              >
-                Unsplash
-              </a>
-              , the world’s leading platform for free, high-resolution photos.
-            </p>
-          </div>
-          <div className="creator-links mt-8 flex flex-col items-center">
-            <p className="text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400 mb-3">
-              Created by Jai
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              <a
-                href="https://github.com/ijaik"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white/80 px-4 py-2 text-sm font-medium text-gray-700 shadow-xs hover:border-indigo-500 hover:text-indigo-600 dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-indigo-400 dark:hover:text-indigo-400 transition-all duration-200"
-                aria-label="Visit Jai's GitHub profile"
-              >
-                <FaGithub className="text-lg" />
-                <span>GitHub</span>
-                <FiExternalLink className="text-xs opacity-60" />
-              </a>
-              <a
-                href="https://momented.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white/80 px-4 py-2 text-sm font-medium text-gray-700 shadow-xs hover:border-indigo-500 hover:text-indigo-600 dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-indigo-400 dark:hover:text-indigo-400 transition-all duration-200"
-                aria-label="Visit Momented photography website"
-              >
-                <FaCamera className="text-lg text-indigo-500 dark:text-indigo-400" />
-                <span>Photography</span>
-                <FiExternalLink className="text-xs opacity-60" />
-              </a>
-            </div>
-          </div>
-          <div className="action-buttons mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            <Link
-              to="/"
-              className="rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-all duration-200"
-              aria-label="Return to homepage"
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Wallory is a wallpaper browser and studio for discovering,
+            previewing, and customizing high-resolution photography from{" "}
+            <a
+              href="https://unsplash.com?utm_source=Wallory&utm_medium=referral"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink underline decoration-line transition-colors hover:text-accent-ink"
             >
-              Back to Home
-            </Link>
+              Unsplash
+            </a>{" "}
+            right on the web.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
             <Link
               to="/explore"
-              className="rounded-md border border-indigo-600 px-4 py-2.5 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-indigo-400 dark:text-indigo-400 dark:hover:bg-gray-800 dark:hover:text-indigo-300 transition-all duration-200"
-              aria-label="Explore wallpaper collection"
+              className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
             >
               Explore Wallpapers
             </Link>
+            <Link
+              to="/"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:bg-soft"
+            >
+              Back to Home
+            </Link>
           </div>
-        </div>
+        </section>
+        <section
+          aria-label="Key capabilities"
+          className="about-capabilities grid grid-cols-1 gap-6 border-b border-line py-6 sm:grid-cols-3"
+        >
+          {CAPABILITIES.map(({ Icon, title, description }) => (
+            <div key={title} className="space-y-1.5">
+              <div className="flex items-center gap-2 text-accent-ink">
+                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <h2 className="font-heading text-base font-semibold text-ink">
+                  {title}
+                </h2>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">
+                {description}
+              </p>
+            </div>
+          ))}
+        </section>
+        <section
+          aria-label="Creator and photography project"
+          className="about-creator pt-6"
+        >
+          <h2 className="font-heading text-2xl font-semibold text-ink">
+            Created by Jai
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            Alongside Wallory, check out{" "}
+            <strong className="font-semibold text-ink">Momented</strong> — my
+            personal photography journal documenting light, shadow, and the
+            moments in between, freely shared under CC0 1.0 public domain.
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <a
+              href="https://momented.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/60 hover:bg-soft/60"
+            >
+              <div className="flex items-center gap-3.5">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-ink">
+                  <LuCamera className="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-heading text-sm font-semibold text-ink">
+                    Momented
+                  </p>
+                  <p className="text-xs text-muted">
+                    Personal photography journal (CC0)
+                  </p>
+                </div>
+              </div>
+              <LuExternalLink
+                className="size-4 shrink-0 text-muted transition-colors group-hover:text-accent-ink"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href="https://github.com/ijaik"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/60 hover:bg-soft/60"
+            >
+              <div className="flex items-center gap-3.5">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-soft text-ink">
+                  <FaGithub className="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-heading text-sm font-semibold text-ink">
+                    GitHub
+                  </p>
+                  <p className="text-xs text-muted">
+                    @ijaik — Open-source code
+                  </p>
+                </div>
+              </div>
+              <LuExternalLink
+                className="size-4 shrink-0 text-muted transition-colors group-hover:text-accent-ink"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </section>
       </main>
       <Footer />
-    </>
+      <BottomNav />
+    </div>
   );
 }
-export default About;

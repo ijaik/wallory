@@ -1,37 +1,49 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import Nav from "../components/Nav";
 import BottomNav from "../components/BottomNav";
 import HeroSwiper from "../components/HeroSwiper";
 import TabNavigationBar from "../components/TabNavigationBar";
 import Footer from "../components/Footer";
-function Home() {
-  const headerRef = useRef(null);
-  const mainRef = useRef(null);
-  useEffect(() => {
-    gsap.fromTo(
-      headerRef.current,
-      { opacity: 0, y: -50 },
-      { opacity: 1, y: 0, duration: 1, ease: "power2.out" }
-    );
-    gsap.fromTo(
-      mainRef.current,
-      { opacity: 0, x: -100 },
-      { opacity: 1, x: 0, duration: 1, ease: "power2.out", delay: 0.3 }
-    );
-  }, []);
+export default function Home() {
+  const pageRef = useRef(null);
+  useGSAP(
+    () => {
+      gsap
+        .timeline({
+          defaults: {
+            ease: "power3.out",
+            duration: 0.45,
+            clearProps: "transform,opacity",
+          },
+        })
+        .from(".home-heading", { y: 16, opacity: 0 })
+        .from(".wallory-hero", { y: 18, opacity: 0 }, "-=0.3")
+        .from(".home-feed", { y: 18, opacity: 0 }, "-=0.28");
+    },
+    { scope: pageRef },
+  );
   return (
-    <>
-      <header ref={headerRef} className="flex flex-col justify-center">
-        <Nav />
+    <div ref={pageRef} className="min-h-dvh bg-canvas text-ink">
+      <Nav />
+      <main id="main-content">
+        <div className="home-heading mx-auto flex max-w-7xl flex-col gap-1.5 px-4 pt-7 sm:px-6">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Curated Wallpapers
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            Discover high-resolution photography from Unsplash and customize it
+            for your devices.
+          </p>
+        </div>
         <HeroSwiper showSlogans={true} />
-      </header>
-      <main ref={mainRef}>
-        <TabNavigationBar storageKey="home_wallpapers" />
+        <div className="home-feed">
+          <TabNavigationBar storageKey="home_wallpapers" />
+        </div>
       </main>
-      <BottomNav />
       <Footer />
-    </>
+      <BottomNav />
+    </div>
   );
 }
-export default Home;

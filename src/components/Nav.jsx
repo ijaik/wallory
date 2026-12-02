@@ -1,27 +1,31 @@
-import { Link } from "react-router";
-export default function Nav() {
+import { memo } from "react";
+import { Link, NavLink } from "react-router";
+export default memo(function Nav() {
   return (
-    <nav className="relative top-0 left-0 right-0" aria-label="Main navigation">
-      <ul className="flex justify-evenly items-center py-2.5 text-2xl">
-        <li className="text-indigo-500 font-['Agbalumo',cursive] text-[40px]">
-          <Link
-            to="/"
-            className="cursor-default sm:cursor-pointer hover:text-indigo-600 transition-colors duration-200"
-            aria-label="Wallory homepage"
-          >
-            W
-          </Link>
-        </li>
-        <li className="hover:text-indigo-500">
-          <Link
+    <header className="border-b border-line bg-canvas">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+        <Link
+          to="/"
+          className="inline-flex min-h-11 items-center rounded-lg px-1 font-brand text-2xl tracking-tight text-accent-ink transition-opacity hover:opacity-85 sm:text-3xl"
+          aria-label="Wallory homepage"
+        >
+          Wallory
+        </Link>
+        <nav aria-label="Primary">
+          <NavLink
             to="/about"
-            className="cursor-default sm:cursor-pointer hover:text-indigo-500 transition-colors duration-200"
-            aria-label="About Wallory page"
+            className={({ isActive }) =>
+              `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150 ${
+                isActive
+                  ? "bg-brand-soft font-semibold text-brand-ink"
+                  : "text-muted hover:bg-soft hover:text-ink"
+              }`
+            }
           >
             About
-          </Link>
-        </li>
-      </ul>
-    </nav>
+          </NavLink>
+        </nav>
+      </div>
+    </header>
   );
-}
+});

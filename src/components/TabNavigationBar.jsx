@@ -1,53 +1,61 @@
-import { useState, useEffect, useCallback } from "react";
+import { memo, useEffect, useState } from "react";
+import { LuAward, LuFlame, LuSparkles } from "react-icons/lu";
 import Wallpapers from "./Wallpapers";
-const TabNavigationBar = ({
-  categories = [
-    { name: "Latest", emoji: "✨" },
-    { name: "Trending", emoji: "🔥" },
-    { name: "Most Popular", emoji: "🏆" },
-  ],
+const DEFAULT_CATEGORIES = [
+  { name: "Latest", Icon: LuSparkles },
+  { name: "Trending", Icon: LuFlame },
+  { name: "Most Popular", Icon: LuAward },
+];
+export default memo(function TabNavigationBar({
+  categories = DEFAULT_CATEGORIES,
   storageKey = "wallpapers",
-}) => {
+}) {
   const [activeCategory, setActiveCategory] = useState(() => {
-    const savedCategory = localStorage.getItem(`${storageKey}_activeCategory`);
-    return savedCategory && categories.some((cat) => cat.name === savedCategory)
-      ? savedCategory
-      : categories[0].name;
+    try {
+      const savedCategory = localStorage.getItem(
+        `${storageKey}_activeCategory`,
+      );
+      if (savedCategory && categories.some((cat) => cat.name === savedCategory))
+        return savedCategory;
+    } catch {}
+    return categories[0].name;
   });
   useEffect(() => {
-    localStorage.setItem(`${storageKey}_activeCategory`, activeCategory);
+    try {
+      localStorage.setItem(`${storageKey}_activeCategory`, activeCategory);
+    } catch {}
   }, [activeCategory, storageKey]);
-  const handleCategoryChange = useCallback((categoryName) => {
-    setActiveCategory(categoryName);
-  }, []);
   return (
     <>
-      <nav className="sticky top-0 left-0 right-0 z-10 p-2.5 dark:bg-black bg-white">
-        <div className="flex items-center justify-evenly overflow-x-auto [&::-webkit-scrollbar]:hidden">
-          {categories.map(({ name, emoji }) => (
-            <button
-              key={name}
-              className={`
-                flex items-center gap-1.25 p-2.5 m-1.25 rounded-full transition-all duration-250 ease-linear
-                sm:cursor-pointer hover:scale-105 text-nowrap text-center
-                ${
-                  activeCategory === name
-                    ? "bg-indigo-500 text-white scale-105"
-                    : "text-black dark:text-white hover:text-indigo-500 dark:hover:text-indigo-400"
-                }
-              `}
-              onClick={() => handleCategoryChange(name)}
-              aria-current={activeCategory === name ? "true" : "false"}
-              aria-label={`Switch to ${name} category`}
-            >
-              <span>{emoji}</span>
-              <span className="font-['Agbalumo',cursive]">{name}</span>
-            </button>
-          ))}
+      <nav
+        aria-label="Wallpaper collections"
+        className="sticky top-0 z-20 mt-4 border-y border-line bg-canvas/90 backdrop-blur-md"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
+          {categories.map(({ name, Icon }) => {
+            const isActive = activeCategory === name;
+            return (
+              <button
+                key={name}
+                type="button"
+                onClick={() => setActiveCategory(name)}
+                aria-pressed={isActive}
+                className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-150 ${
+                  isActive
+                    ? "bg-brand text-white"
+                    : "bg-surface text-muted ring-1 ring-line hover:bg-soft hover:text-ink"
+                }`}
+              >
+                {Icon && (
+                  <Icon className="size-4 shrink-0" aria-hidden="true" />
+                )}
+                <span className="font-heading">{name}</span>
+              </button>
+            );
+          })}
         </div>
       </nav>
       <Wallpapers category={activeCategory} />
     </>
   );
-};
-export default TabNavigationBar;
+});

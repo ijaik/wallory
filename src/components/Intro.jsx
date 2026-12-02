@@ -1,8 +1,15 @@
+import { memo, useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useRef } from "react";
-export default function Intro({ onComplete }) {
+export default memo(function Intro({ onComplete }) {
   const containerRef = useRef(null);
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") onComplete();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onComplete]);
   useGSAP(
     () => {
       const tl = gsap.timeline({
@@ -11,57 +18,59 @@ export default function Intro({ onComplete }) {
         },
       });
       tl.from(".title span", {
-        x: (index) => (index % 2 === 0 ? -100 : 100),
+        y: 18,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
+        duration: 0.55,
+        stagger: 0.045,
+        ease: "expo.out",
       })
-        .to(".title span", {
-          opacity: 0,
-          duration: 0.6,
-          delay: 0.5,
-          ease: "power2.in",
-        })
-        .fromTo(
-          ".tagline",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
-          "-=1"
-        )
-        .to(
+        .from(
           ".tagline",
           {
             opacity: 0,
-            duration: 0.6,
-            ease: "power2.in",
+            y: 10,
+            duration: 0.45,
+            ease: "expo.out",
           },
-          "-=0.2"
-        );
+          "-=0.25",
+        )
+        .to([".title span", ".tagline"], {
+          opacity: 0,
+          y: -8,
+          duration: 0.35,
+          delay: 0.45,
+          ease: "power2.in",
+        });
     },
-    { scope: containerRef }
+    { scope: containerRef },
   );
   return (
     <div
       ref={containerRef}
-      className="w-full h-screen fixed bg-linear-to-b from-indigo-50 to-white dark:from-gray-900 dark:to-black flex flex-col justify-center items-center transition-colors duration-300"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-canvas px-6"
       role="region"
-      aria-label="Wallory introduction animation"
+      aria-label="Wallory introduction"
     >
-      <div className="title flex justify-center items-center space-x-1 sm:space-x-2">
+      <button
+        type="button"
+        onClick={onComplete}
+        className="absolute top-5 right-5 inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:bg-soft"
+      >
+        Skip
+      </button>
+      <div className="title flex items-center justify-center gap-0.5 sm:gap-1.5">
         {["W", "a", "l", "l", "o", "r", "y"].map((letter, index) => (
           <span
             key={index}
-            style={{ willChange: "transform, opacity" }}
-            className="font-['Agbalumo',cursive] text-4xl sm:text-6xl lg:text-8xl text-indigo-600 dark:text-indigo-400"
+            className="inline-block font-brand text-5xl text-accent-ink sm:text-7xl lg:text-8xl"
           >
             {letter}
           </span>
         ))}
       </div>
-      <p className="tagline mt-5 mr-2.5 ml-2.5 text-lg sm:text-xl font-medium text-gray-600 dark:text-gray-300 max-w-md text-center">
+      <p className="tagline mt-5 max-w-md text-center text-base font-medium text-muted sm:text-lg">
         Discover stunning wallpapers to personalize your world.
       </p>
     </div>
   );
-}
+});

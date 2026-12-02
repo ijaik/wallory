@@ -1,111 +1,115 @@
-import { GoHome, GoHomeFill } from "react-icons/go";
-import { RiSearchLine, RiSearchFill } from "react-icons/ri";
-import { useContext, useEffect, useRef } from "react";
-import { NavLink, useLocation } from "react-router";
-import { MdLightMode, MdDarkMode } from "react-icons/md";
+import { memo, useContext, useEffect, useRef, useState } from "react";
+import { NavLink } from "react-router";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { LuCompass, LuHouse, LuMoon, LuSun } from "react-icons/lu";
 import { ThemeContext } from "../contexts/themeContext.js";
-import { gsap } from "gsap";
-function BottomNav() {
-  const location = useLocation();
-  const iconRef = useRef(null);
+export default memo(function BottomNav() {
+  const navRef = useRef(null);
   const { isDarkMode, toggleDarkMode } = useContext(ThemeContext);
-  const activeNav =
-    location.pathname === "/explore"
-      ? "explore"
-      : location.pathname === "/"
-      ? "home"
-      : null;
+  const [isHidden, setIsHidden] = useState(false);
+  const { contextSafe } = useGSAP({ scope: navRef });
+  const handleToggleTheme = contextSafe(() => {
+    const nextDark = !isDarkMode;
+    toggleDarkMode();
+    gsap.fromTo(
+      ".theme-icon",
+      { rotation: 0, scale: 0.65 },
+      {
+        rotation: nextDark ? 360 : -360,
+        scale: 1,
+        duration: 0.5,
+        ease: "back.out(1.5)",
+        overwrite: "auto",
+      },
+    );
+  });
   useEffect(() => {
-    localStorage.setItem("activeNav", activeNav || "home");
-  }, [activeNav]);
-  useEffect(() => {
-    let lastScrollTop =
-      window.pageYOffset || document.documentElement.scrollTop;
-    let timeout;
-    const handleScroll = () => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => {
-        const currentScrollTop =
-          window.pageYOffset || document.documentElement.scrollTop;
-        const bottomNav = document.querySelector(".bottom-nav");
-        if (currentScrollTop > lastScrollTop) {
-          bottomNav.style.transform = "translateY(150px)";
-        } else {
-          bottomNav.style.transform = "translateY(0)";
-        }
-        lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
-      }, 100);
+    let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+    let rafId = 0;
+    const updateVisibility = () => {
+      rafId = 0;
+      const currentScrollTop = Math.max(
+        0,
+        window.scrollY || document.documentElement.scrollTop,
+      );
+      const hasKeyboardFocus = Boolean(
+        navRef.current?.querySelector(":focus-visible"),
+      );
+      if (hasKeyboardFocus || currentScrollTop <= 40) {
+        setIsHidden(false);
+        lastScrollTop = currentScrollTop;
+        return;
+      }
+      const delta = currentScrollTop - lastScrollTop;
+      if (Math.abs(delta) > 8) {
+        setIsHidden(delta > 0);
+        lastScrollTop = currentScrollTop;
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateVisibility);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      clearTimeout(timeout);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
-  useEffect(() => {
-    if (iconRef.current) {
-      const icon = iconRef.current;
-      gsap.set(icon, { rotation: 0, scale: 1, x: 0 });
-      const tl = gsap.timeline();
-      tl.to(icon, {
-        rotation: isDarkMode ? 180 : -180,
-        scale: 0.5,
-        duration: 0.5,
-        ease: "power2.inOut",
-      }).to(
-        icon,
-        {
-          rotation: isDarkMode ? 360 : -360,
-          scale: 1,
-          duration: 0.5,
-          ease: "back.out(1.5)",
-        },
-        0.5
-      );
-    }
-  }, [isDarkMode]);
-  const handleToggle = () => {
-    toggleDarkMode();
-  };
+  const linkClass = ({ isActive }) =>
+    `inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-medium transition-colors duration-150 sm:text-sm ${
+      isActive
+        ? "bg-brand text-white shadow-xs"
+        : "text-muted hover:bg-soft hover:text-ink"
+    }`;
   return (
-    <nav className="bottom-nav fixed z-30 left-1/2 bottom-6.25 transform -translate-x-1/2 bg-indigo-500 dark:bg-indigo-950 rounded-full transition-all duration-250 ease-linear">
-      <ul className="flex justify-evenly items-center">
-        <li className="py-1.25 px-[5vw] sm:px-[2.5vw]">
-          <NavLink to="/" className="cursor-default sm:cursor-pointer">
-            {activeNav === "home" ? (
-              <GoHomeFill className="text-[#ffffff] w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400" />
-            ) : (
-              <GoHome className="text-[#ffffff] w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400" />
-            )}
-          </NavLink>
-        </li>
-        <li className="py-1.25 px-[5vw] sm:px-[2.5vw]">
-          <NavLink to="/explore" className="cursor-default sm:cursor-pointer">
-            {activeNav === "explore" ? (
-              <RiSearchFill className="text-[#ffffff] w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400" />
-            ) : (
-              <RiSearchLine className="text-[#ffffff] w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400" />
-            )}
-          </NavLink>
-        </li>
-        <li
-          className="py-1.25 px-[5vw] sm:px-[2.5vw] transition-all duration-300 ease-in-out relative"
-          onClick={handleToggle}
-        >
-          {isDarkMode ? (
-            <MdDarkMode
-              ref={iconRef}
-              className="text-white w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400"
-            />
-          ) : (
-            <MdLightMode
-              ref={iconRef}
-              className="text-white w-12 h-12 dark:hover:bg-indigo-800 rounded-full px-2 py-2 hover:bg-indigo-400"
-            />
-          )}
-        </li>
-      </ul>
-    </nav>
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <nav
+        ref={navRef}
+        aria-label="Quick navigation"
+        onFocus={(e) => {
+          if (e.target.matches(":focus-visible")) setIsHidden(false);
+        }}
+        className={`rounded-full bg-surface/95 p-1.5 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.22)] backdrop-blur-lg transition-[transform,opacity] duration-200 dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75)] ${
+          isHidden
+            ? "pointer-events-none translate-y-24 opacity-0"
+            : "pointer-events-auto translate-y-0 opacity-100"
+        }`}
+      >
+        <ul className="flex items-center gap-1">
+          <li>
+            <NavLink to="/" end className={linkClass}>
+              <LuHouse className="size-4 shrink-0" aria-hidden="true" />
+              <span>Home</span>
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/explore" className={linkClass}>
+              <LuCompass className="size-4 shrink-0" aria-hidden="true" />
+              <span>Explore</span>
+            </NavLink>
+          </li>
+          <li>
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              aria-label={
+                isDarkMode ? "Switch to light mode" : "Switch to dark mode"
+              }
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-medium text-muted transition-colors duration-150 hover:bg-soft hover:text-ink sm:text-sm"
+            >
+              <span className="theme-icon inline-flex">
+                {isDarkMode ? (
+                  <LuSun className="size-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <LuMoon className="size-4 shrink-0" aria-hidden="true" />
+                )}
+              </span>
+              <span>{isDarkMode ? "Light" : "Dark"}</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
   );
-}
-export default BottomNav;
+});

@@ -1,25 +1,60 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { ThemeContext } from "./themeContext.js";
+const getStoredTheme = () => {
+  try {
+    const saved = localStorage.getItem("theme");
+    return saved === "light" || saved === "dark" ? saved : null;
+  } catch {
+    return null;
+  }
+};
+const getSystemIsDark = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-color-scheme: dark)").matches;
 export const ThemeProvider = ({ children }) => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme
-      ? savedTheme === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const [override, setOverride] = useState(getStoredTheme);
+  const [systemIsDark, setSystemIsDark] = useState(getSystemIsDark);
+  const isDarkMode = override ? override === "dark" : systemIsDark;
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("theme", "light");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleMediaChange = (e) => setSystemIsDark(e.matches);
+    const handleStorage = (e) => {
+      if (e.key === "theme")
+        setOverride(
+          e.newValue === "light" || e.newValue === "dark" ? e.newValue : null,
+        );
+    };
+    media.addEventListener("change", handleMediaChange);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      media.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, []);
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.content = override || "light dark";
+    document.documentElement.dataset.theme = isDarkMode ? "dark" : "light";
+  }, [override, isDarkMode]);
+  const toggleDarkMode = useCallback(() => {
+    const target = isDarkMode ? "light" : "dark";
+    const systemScheme = getSystemIsDark() ? "dark" : "light";
+    try {
+      if (target === systemScheme) {
+        localStorage.removeItem("theme");
+        setOverride(null);
+      } else {
+        localStorage.setItem("theme", target);
+        setOverride(target);
+      }
+    } catch {
+      setOverride(target);
     }
   }, [isDarkMode]);
-  const toggleDarkMode = () => {
-    setIsDarkMode((prev) => !prev);
-  };
-  const value = useMemo(() => ({ isDarkMode, toggleDarkMode }), [isDarkMode]);
+  const value = useMemo(
+    () => ({ isDarkMode, override, toggleDarkMode }),
+    [isDarkMode, override, toggleDarkMode],
+  );
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );

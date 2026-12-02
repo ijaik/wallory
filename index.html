@@ -2,22 +2,40 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          var isDark =
+            stored === "dark" ||
+            (stored !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (meta) {
+            meta.content =
+              stored === "light" || stored === "dark" ? stored : "light dark";
+          }
+          document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        } catch {}
+      })();
+    </script>
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#615fff"
+      content="#4f46e5"
     />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#1e1a4d"
+      content="#09090b"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
       content="Discover and customize stunning wallpapers on Wallory from Unsplash. Browse categories, apply filters and personalize your devices with high-quality images."
     />
-    <title>Wallory</title>
+    <title>Wallory — Discover & Customize Wallpapers</title>
     <link rel="manifest" href="%BASE_URL%manifest.json" />
     <link
       rel="shortcut icon"
@@ -39,17 +57,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Agbalumo&display=swap"
-      as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Agbalumo&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700&display=swap"
     />
   </head>
   <body
-    class="h-screen w-full overflow-x-hidden select-none text-black bg-white dark:bg-black dark:text-white"
+    class="min-h-dvh w-full overflow-x-hidden bg-canvas font-sans text-ink antialiased"
   >
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

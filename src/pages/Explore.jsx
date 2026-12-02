@@ -1,224 +1,219 @@
-import { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { LuSearch, LuX } from "react-icons/lu";
+import Nav from "../components/Nav";
 import BottomNav from "../components/BottomNav";
 import HeroSwiper from "../components/HeroSwiper";
 import Card from "../components/Card";
-import Wallpapers from "../components/Wallpapers";
-import { TiArrowBackOutline } from "react-icons/ti";
 import Footer from "../components/Footer";
-import { mapCategory } from "../utils/map-category";
-import { RiSearchLine } from "react-icons/ri";
-function Explore() {
-  const [selectedCategory, setSelectedCategory] = useState(null);
-  const cardContainerRef = useRef(null);
-  const searchFormRef = useRef(null);
-  const headerRef = useRef(null);
-  const hasAnimated = useRef(false);
-  const exploreCategories = [
-    {
-      title: "Abstract",
-      image:
-        "https://i.pinimg.com/736x/4a/10/9b/4a109be9a36688e819dc032d4311954e.jpg",
-    },
-    {
-      title: "Animals",
-      image:
-        "https://i.pinimg.com/736x/50/36/01/503601502d70735740570308e99e9b96.jpg",
-    },
-    {
-      title: "Anime",
-      image:
-        "https://i.pinimg.com/736x/67/ea/96/67ea96c307e0e41fa9da96c414032285.jpg",
-    },
-    {
-      title: "Art",
-      image:
-        "https://i.pinimg.com/736x/06/27/c3/0627c36ceac5abbed870c7ae46779c61.jpg",
-    },
-    {
-      title: "Captured",
-      image:
-        "https://i.pinimg.com/736x/a3/bd/99/a3bd99ff636a9cd1c51b07c65f1aae60.jpg",
-    },
-    {
-      title: "Classic",
-      image:
-        "https://i.pinimg.com/736x/f2/a1/f5/f2a1f5a00ceefc664add2f820689bf57.jpg",
-    },
-    {
-      title: "Clouds",
-      image:
-        "https://i.pinimg.com/736x/4a/58/ce/4a58ce664918acb5f443697b5204c36e.jpg",
-    },
-    {
-      title: "Flowers",
-      image:
-        "https://i.pinimg.com/736x/2c/48/eb/2c48eb09c8ce474b29c0487e7a9eecdc.jpg",
-    },
-    {
-      title: "Games",
-      image:
-        "https://i.pinimg.com/736x/b9/85/d8/b985d84b46764e10a8b2f9b081760d54.jpg",
-    },
-    {
-      title: "Moone",
-      image:
-        "https://i.pinimg.com/736x/0f/b5/51/0fb551c005d31e7356e259efe33edddd.jpg",
-    },
-    {
-      title: "Music",
-      image:
-        "https://i.pinimg.com/736x/e4/f8/4b/e4f84b1f324fd2bea7be0edbb6800e40.jpg",
-    },
-    {
-      title: "Nature",
-      image:
-        "https://i.pinimg.com/736x/fe/0b/41/fe0b412e65b930b8c9b71a77eda87904.jpg",
-    },
-    {
-      title: "Places",
-      image:
-        "https://i.pinimg.com/736x/21/4b/73/214b736d289c1e6033915cd12110cace.jpg",
-    },
-    {
-      title: "Sonne",
-      image:
-        "https://i.pinimg.com/736x/95/b7/6e/95b76e8f39ec81ef22d90bdf509ec350.jpg",
-    },
-    {
-      title: "Sports",
-      image:
-        "https://i.pinimg.com/736x/1f/a0/12/1fa012aacbe5040384b1f6a7e46cc2b4.jpg",
-    },
-    {
-      title: "Travel",
-      image:
-        "https://i.pinimg.com/736x/77/b4/21/77b421686d6088e6527cf57d68c69e96.jpg",
-    },
-    {
-      title: "Universe",
-      image:
-        "https://i.pinimg.com/736x/10/7f/e0/107fe0d91a7011065f4353926ea983ab.jpg",
-    },
-    {
-      title: "Vehicles",
-      image:
-        "https://i.pinimg.com/736x/09/73/c8/0973c8a0f497717e720e2d7c68ef012a.jpg",
-    },
-  ];
-  function SearchForm({ setSelectedCategory }) {
-    const [searchTerm, setSearchTerm] = useState("");
-    const handleSearch = (e) => {
-      e.preventDefault();
-      if (searchTerm.trim()) {
-        setSelectedCategory(mapCategory(searchTerm.trim()));
-      }
-    };
-    return (
+const EXPLORE_CATEGORIES = [
+  {
+    title: "Abstract",
+    image:
+      "https://i.pinimg.com/736x/4a/10/9b/4a109be9a36688e819dc032d4311954e.jpg",
+  },
+  {
+    title: "Animals",
+    image:
+      "https://i.pinimg.com/736x/50/36/01/503601502d70735740570308e99e9b96.jpg",
+  },
+  {
+    title: "Anime",
+    image:
+      "https://i.pinimg.com/736x/67/ea/96/67ea96c307e0e41fa9da96c414032285.jpg",
+  },
+  {
+    title: "Art",
+    image:
+      "https://i.pinimg.com/736x/06/27/c3/0627c36ceac5abbed870c7ae46779c61.jpg",
+  },
+  {
+    title: "Captured",
+    image:
+      "https://i.pinimg.com/736x/a3/bd/99/a3bd99ff636a9cd1c51b07c65f1aae60.jpg",
+  },
+  {
+    title: "Classic",
+    image:
+      "https://i.pinimg.com/736x/f2/a1/f5/f2a1f5a00ceefc664add2f820689bf57.jpg",
+  },
+  {
+    title: "Clouds",
+    image:
+      "https://i.pinimg.com/736x/4a/58/ce/4a58ce664918acb5f443697b5204c36e.jpg",
+  },
+  {
+    title: "Flowers",
+    image:
+      "https://i.pinimg.com/736x/2c/48/eb/2c48eb09c8ce474b29c0487e7a9eecdc.jpg",
+  },
+  {
+    title: "Games",
+    image:
+      "https://i.pinimg.com/736x/b9/85/d8/b985d84b46764e10a8b2f9b081760d54.jpg",
+  },
+  {
+    title: "Moon",
+    image:
+      "https://i.pinimg.com/736x/0f/b5/51/0fb551c005d31e7356e259efe33edddd.jpg",
+  },
+  {
+    title: "Music",
+    image:
+      "https://i.pinimg.com/736x/e4/f8/4b/e4f84b1f324fd2bea7be0edbb6800e40.jpg",
+  },
+  {
+    title: "Nature",
+    image:
+      "https://i.pinimg.com/736x/fe/0b/41/fe0b412e65b930b8c9b71a77eda87904.jpg",
+  },
+  {
+    title: "Places",
+    image:
+      "https://i.pinimg.com/736x/21/4b/73/214b736d289c1e6033915cd12110cace.jpg",
+  },
+  {
+    title: "Sunset",
+    image:
+      "https://i.pinimg.com/736x/95/b7/6e/95b76e8f39ec81ef22d90bdf509ec350.jpg",
+  },
+  {
+    title: "Sports",
+    image:
+      "https://i.pinimg.com/736x/1f/a0/12/1fa012aacbe5040384b1f6a7e46cc2b4.jpg",
+  },
+  {
+    title: "Travel",
+    image:
+      "https://i.pinimg.com/736x/77/b4/21/77b421686d6088e6527cf57d68c69e96.jpg",
+  },
+  {
+    title: "Universe",
+    image:
+      "https://i.pinimg.com/736x/10/7f/e0/107fe0d91a7011065f4353926ea983ab.jpg",
+  },
+  {
+    title: "Vehicles",
+    image:
+      "https://i.pinimg.com/736x/09/73/c8/0973c8a0f497717e720e2d7c68ef012a.jpg",
+  },
+];
+function SearchForm({ onSearch }) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const inputRef = useRef(null);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = searchTerm.trim();
+    if (trimmed) onSearch(trimmed);
+    else inputRef.current?.focus();
+  };
+  return (
+    <search>
       <form
-        name="Search"
-        ref={searchFormRef}
-        onSubmit={handleSearch}
-        className="absolute z-20 flex p-1.25 rounded-full border border-white overflow-hidden w-[80vw] sm:w-[50vw] text-white"
+        onSubmit={handleSubmit}
+        className="flex items-center gap-1.5 rounded-full bg-black/70 p-1.5 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-md"
       >
+        <label htmlFor="wallpaper-search" className="visually-hidden">
+          Search wallpapers
+        </label>
         <input
-          type="text"
-          name="searchInput"
-          placeholder="Search Your Wallory"
+          ref={inputRef}
+          id="wallpaper-search"
+          type="search"
+          name="q"
+          enterKeyHint="search"
+          autoComplete="off"
+          placeholder="Search themes, moods, or colors..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full outline-none pl-5 placeholder:text-white"
+          className="min-h-11 w-full bg-transparent pl-4 text-sm text-white outline-none placeholder:text-white/80 sm:text-base"
         />
+        {searchTerm && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearchTerm("");
+              inputRef.current?.focus();
+            }}
+            aria-label="Clear search"
+            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
+          >
+            <LuX className="size-4" aria-hidden="true" />
+          </button>
+        )}
         <button
           type="submit"
-          className="flex items-center justify-center p-2.5 rounded-full bg-indigo-500 hover:bg-indigo-400 dark:bg-indigo-950 dark:hover:bg-indigo-800 active:scale-90"
-          aria-label="Submit Search"
+          aria-label="Search wallpapers"
+          className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-hover"
         >
-          <RiSearchLine className="text-white w-7.5 h-7.5" />
+          <LuSearch className="size-4" aria-hidden="true" />
         </button>
       </form>
-    );
-  }
-  useEffect(() => {
-    if (!hasAnimated.current) {
-      gsap.fromTo(
-        headerRef.current,
-        { opacity: 0, y: -50 },
-        { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
-      );
-      gsap.fromTo(
-        searchFormRef.current,
-        { opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out", delay: 0.2 }
-      );
-      if (cardContainerRef.current && !selectedCategory) {
-        const cards = cardContainerRef.current.children;
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: "power2.out",
-            delay: 0.4,
-          }
-        );
-      }
-      hasAnimated.current = true;
-    }
-  }, [selectedCategory]);
-  return (
-    <>
-      <div
-        ref={headerRef}
-        className="flex flex-col items-center justify-center mt-10 text-center"
-      >
-        <h2 className="text-3xl mb-5">Explore Wallpapers</h2>
-        <p className="text-lg text-gray-600 dark:text-gray-400 mb-10">
-          Discover a variety of stunning wallpapers to personalize your device.
-        </p>
-      </div>
-      <HeroSwiper
-        mb={"mb-2.5"}
-        SearchButton={() => (
-          <SearchForm setSelectedCategory={setSelectedCategory} />
-        )}
-      />
-      {selectedCategory ? (
-        <>
-          <div className="sticky top-0 bg-white dark:bg-black flex justify-center items-center p-2.5 z-20">
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className="flex items-center justify-center text-2xl p-2.5 bg-indigo-500 text-white rounded-md hover:bg-indigo-600"
-            >
-              <TiArrowBackOutline />
-            </button>
-            <h1 className="grow text-center text-[31.25px] text-indigo-500 font-['Agbalumo',cursive]">
-              {selectedCategory}
-            </h1>
-          </div>
-          <Wallpapers category={selectedCategory} />
-        </>
-      ) : (
-        <div
-          ref={cardContainerRef}
-          className="flex justify-evenly items-center flex-wrap mt-5 mb-5"
-        >
-          {exploreCategories.map((category, index) => (
-            <Card
-              key={index}
-              title={category.title}
-              image={category.image}
-              onClick={() => setSelectedCategory(category.title)}
-            />
-          ))}
-        </div>
-      )}
-      <BottomNav />
-      <Footer />
-    </>
+    </search>
   );
 }
-export default Explore;
+export default function Explore() {
+  const navigate = useNavigate();
+  const pageRef = useRef(null);
+  useGSAP(
+    () => {
+      gsap
+        .timeline({
+          defaults: {
+            ease: "power3.out",
+            duration: 0.45,
+            clearProps: "transform,opacity",
+          },
+        })
+        .from(".explore-heading", { y: 16, opacity: 0 })
+        .from(".wallory-hero", { y: 18, opacity: 0 }, "-=0.3")
+        .from(
+          ".explore-grid > *",
+          { y: 18, opacity: 0, stagger: 0.03 },
+          "-=0.28",
+        );
+    },
+    { scope: pageRef },
+  );
+  const openCategoryPage = (category) => {
+    navigate(`/explore/${encodeURIComponent(category)}`);
+  };
+  return (
+    <div ref={pageRef} className="min-h-dvh bg-canvas text-ink">
+      <Nav />
+      <main id="main-content">
+        <div className="explore-heading mx-auto flex max-w-7xl flex-col gap-1.5 px-4 pt-7 sm:px-6">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Explore Wallpapers
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            Search any keyword or pick a curated category to open its
+            collection.
+          </p>
+        </div>
+        <HeroSwiper>
+          <SearchForm onSearch={openCategoryPage} />
+        </HeroSwiper>
+        <section
+          aria-label="Wallpaper categories"
+          className="mx-auto max-w-7xl px-4 pt-6 sm:px-6"
+        >
+          <div className="explore-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {EXPLORE_CATEGORIES.map((category) => (
+              <Card
+                key={category.title}
+                title={category.title}
+                image={category.image}
+                to={`/explore/${encodeURIComponent(category.title)}`}
+              />
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <BottomNav />
+    </div>
+  );
+}
