@@ -1,29 +1,23 @@
 import { GoHome, GoHomeFill } from "react-icons/go";
 import { RiSearchLine, RiSearchFill } from "react-icons/ri";
-import { useContext, useEffect, useState, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router";
 import { MdLightMode, MdDarkMode } from "react-icons/md";
-import { ThemeContext } from "../contexts/ThemeContext";
+import { ThemeContext } from "../contexts/themeContext.js";
 import { gsap } from "gsap";
 function BottomNav() {
   const location = useLocation();
   const iconRef = useRef(null);
   const { isDarkMode, toggleDarkMode } = useContext(ThemeContext);
-  const [currentIcon, setCurrentIcon] = useState(isDarkMode ? "dark" : "light");
-  const [activeNav, setActiveNav] = useState(() => {
-    return localStorage.getItem("activeNav") || "home";
-  });
+  const activeNav =
+    location.pathname === "/explore"
+      ? "explore"
+      : location.pathname === "/"
+      ? "home"
+      : null;
   useEffect(() => {
-    const currentPath = location.pathname;
-    const newActiveNav =
-      currentPath === "/explore"
-        ? "explore"
-        : currentPath === "/"
-        ? "home"
-        : null;
-    setActiveNav(newActiveNav);
-    localStorage.setItem("activeNav", newActiveNav || "home");
-  }, [location.pathname]);
+    localStorage.setItem("activeNav", activeNav || "home");
+  }, [activeNav]);
   useEffect(() => {
     let lastScrollTop =
       window.pageYOffset || document.documentElement.scrollTop;
@@ -71,7 +65,6 @@ function BottomNav() {
     }
   }, [isDarkMode]);
   const handleToggle = () => {
-    setCurrentIcon(isDarkMode ? "light" : "dark");
     toggleDarkMode();
   };
   return (

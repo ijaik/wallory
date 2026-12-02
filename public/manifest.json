@@ -2,9 +2,9 @@
   "name": "Wallory: Your Wall, Your Story!",
   "short_name": "Wallory",
   "description": "Discover and customize stunning wallpapers from Unsplash. Browse diverse categories, apply filters, and personalize your devices with high-quality images.",
-  "start_url": "/",
-  "id": "/",
-  "scope": "/",
+  "start_url": "/wallory/",
+  "id": "/wallory/",
+  "scope": "/wallory/",
   "display": "standalone",
   "display_override": [
     "window-controls-overlay",
@@ -28,11 +28,11 @@
   "shortcuts": [
     {
       "name": "Explore Wallpapers",
-      "url": "/explore",
+      "url": "/wallory/explore",
       "description": "Browse and discover new wallpapers",
       "icons": [
         {
-          "src": "/icons/android-chrome-192x192.png",
+          "src": "/wallory/icons/android-chrome-192x192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -41,30 +41,30 @@
   ],
   "icons": [
     {
-      "src": "/icons/android-chrome-192x192.png",
+      "src": "/wallory/icons/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icons/android-chrome-512x512.png",
+      "src": "/wallory/icons/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/icons/apple-touch-icon.png",
+      "src": "/wallory/icons/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     }
   ],
   "screenshots": [
     {
-      "src": "/screenshots/narrow.jpg",
+      "src": "/wallory/screenshots/narrow.jpg",
       "type": "image/jpg",
       "sizes": "720x1366",
       "form_factor": "narrow"
     },
     {
-      "src": "/screenshots/wide.jpg",
+      "src": "/wallory/screenshots/wide.jpg",
       "type": "image/jpg",
       "sizes": "1351x645",
       "form_factor": "wide"

@@ -33,7 +33,7 @@ Discover breathtaking wallpapers with **Wallory**, your go-to destination for pe
 
 ## 🚀 Try Wallory Now
 
-👉 [**wallory.netlify.app**](https://wallory.netlify.app/)
+👉 [**ijaik.github.io/wallory**](https://ijaik.github.io/wallory/)
 
 Start exploring stunning wallpapers instantly!
 

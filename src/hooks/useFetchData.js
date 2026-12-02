@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { mapCategory } from "../utils/map-category";
+const LATEST_QUERIES = ["moon", "sunset", "universe"];
 export const useFetchData = (category, API_KEY, count = 20) => {
   const [data, setData] = useState(() => {
     try {
@@ -18,7 +19,6 @@ export const useFetchData = (category, API_KEY, count = 20) => {
   const isSpecialCategory = specialCategories.includes(
     searchCategory.toLowerCase(),
   );
-  const latestQueries = ["moon", "sunset", "universe"];
   const fetchData = useCallback(async () => {
     const cacheKey = `wallpapers_${searchCategory}`;
     const cachedData = localStorage.getItem(cacheKey);
@@ -36,7 +36,7 @@ export const useFetchData = (category, API_KEY, count = 20) => {
         console.error("Cache corrupted, fetching fresh data...", e);
       }
     }
-    const queries = isSpecialCategory ? latestQueries : [searchCategory];
+    const queries = isSpecialCategory ? LATEST_QUERIES : [searchCategory];
     const perPage = count;
     const orderBy =
       isSpecialCategory &&
