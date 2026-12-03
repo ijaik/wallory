@@ -42,7 +42,9 @@ export default function App() {
   const handleIntroComplete = () => {
     try {
       localStorage.setItem("hasSeenIntro", "true");
-    } catch {}
+    } catch {
+      /* ignore unavailable storage */
+    }
     setShowIntro(false);
   };
   if (showIntro) return <Intro onComplete={handleIntroComplete} />;

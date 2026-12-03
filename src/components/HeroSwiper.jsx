@@ -17,7 +17,7 @@ export default memo(function HeroSwiper({
   className = "",
   children,
   showSlogans = false,
-  category = "sunset",
+  category = "wallpapers",
   heading = null,
 }) {
   const API_KEY = import.meta.env.VITE_UNSPLASH_API_KEY;
@@ -88,6 +88,8 @@ export default memo(function HeroSwiper({
                         isLoaded ? "opacity-100" : "opacity-0"
                       }`}
                       src={slide.urls.regular}
+                      width={slide.width}
+                      height={slide.height}
                       alt={
                         slide.alt_description ||
                         `Featured wallpaper ${index + 1}`

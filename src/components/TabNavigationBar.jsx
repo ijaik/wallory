@@ -17,13 +17,17 @@ export default memo(function TabNavigationBar({
       );
       if (savedCategory && categories.some((cat) => cat.name === savedCategory))
         return savedCategory;
-    } catch {}
+    } catch {
+      /* ignore unavailable storage */
+    }
     return categories[0].name;
   });
   useEffect(() => {
     try {
       localStorage.setItem(`${storageKey}_activeCategory`, activeCategory);
-    } catch {}
+    } catch {
+      /* ignore unavailable storage */
+    }
   }, [activeCategory, storageKey]);
   return (
     <>
@@ -38,7 +42,13 @@ export default memo(function TabNavigationBar({
               <button
                 key={name}
                 type="button"
-                onClick={() => setActiveCategory(name)}
+                onClick={(e) => {
+                  setActiveCategory(name);
+                  e.currentTarget.scrollIntoView({
+                    block: "nearest",
+                    inline: "nearest",
+                  });
+                }}
                 aria-pressed={isActive}
                 className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-150 ${
                   isActive
