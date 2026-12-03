@@ -34,11 +34,15 @@ export default memo(function Wallpapers({ category }) {
       aria-label={`${category} wallpapers`}
       className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6"
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div
+        role="toolbar"
+        aria-label="Wallpaper feed controls"
+        className="mb-4 flex items-center justify-between gap-2 sm:gap-3"
+      >
         <div
           role="group"
           aria-label="Filter by screen orientation"
-          className="inline-flex flex-wrap items-center gap-1.5"
+          className="inline-flex shrink-0 items-center rounded-full border border-line bg-surface p-1"
         >
           {ORIENTATION_OPTIONS.map(({ value, label, Icon }) => {
             const isSelected = orientation === value;
@@ -48,10 +52,10 @@ export default memo(function Wallpapers({ category }) {
                 type="button"
                 onClick={() => setOrientation(value)}
                 aria-pressed={isSelected}
-                className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors sm:text-sm ${
+                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium transition-colors sm:min-h-10 sm:px-3.5 sm:text-sm ${
                   isSelected
                     ? "bg-brand text-white"
-                    : "border border-line bg-surface text-muted hover:bg-soft hover:text-ink"
+                    : "text-muted hover:bg-soft hover:text-ink"
                 }`}
               >
                 <Icon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -60,9 +64,9 @@ export default memo(function Wallpapers({ category }) {
             );
           })}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {data.length > 0 && (
-            <p className="text-xs font-medium tabular-nums text-muted sm:text-sm">
+            <p className="hidden text-xs font-medium tabular-nums text-muted sm:inline sm:text-sm">
               {data.length} wallpapers
             </p>
           )}
@@ -71,13 +75,14 @@ export default memo(function Wallpapers({ category }) {
             onClick={refetch}
             disabled={loading}
             aria-label="Load fresh wallpapers"
-            className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-xs font-medium text-muted transition-colors hover:bg-soft hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+            title="Load fresh wallpapers"
+            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-3 text-xs font-medium text-muted transition-colors hover:bg-soft hover:text-ink disabled:cursor-not-allowed disabled:opacity-50 sm:px-3.5 sm:text-sm"
           >
             <LuRefreshCw
-              className={`size-3.5 ${loading ? "animate-spin" : ""}`}
+              className={`size-3.5 shrink-0 ${loading ? "animate-spin" : ""}`}
               aria-hidden="true"
             />
-            <span>Refresh</span>
+            <span className="hidden min-[370px]:inline">Refresh</span>
           </button>
         </div>
       </div>

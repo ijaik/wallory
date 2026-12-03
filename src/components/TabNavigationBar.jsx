@@ -33,9 +33,9 @@ export default memo(function TabNavigationBar({
     <>
       <nav
         aria-label="Wallpaper collections"
-        className="sticky top-0 z-20 mt-4 border-y border-line bg-canvas/90 backdrop-blur-md"
+        className="sticky top-0 z-20 border-y border-line bg-canvas/90 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-start gap-2 overflow-x-auto px-4 py-2.5 sm:justify-center sm:px-6">
           {categories.map(({ name, Icon }) => {
             const isActive = activeCategory === name;
             return (

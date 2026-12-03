@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Nav from "../components/Nav";
 import BottomNav from "../components/BottomNav";
-import HeroSwiper from "../components/HeroSwiper";
 import Card from "../components/Card";
 import Footer from "../components/Footer";
 import SearchForm from "../components/SearchForm";
@@ -16,7 +15,14 @@ const EXPLORE_CATEGORIES = [
   "Moon",
   "Sunset",
 ];
-const WALLPAPER_MOODS = ["AMOLED Dark", "Minimal", "Gradient", "Cyberpunk"];
+export const WALLPAPER_MOODS = [
+  "AMOLED Dark",
+  "Minimal",
+  "Gradient",
+  "Cyberpunk",
+  "Mountains",
+  "Architecture",
+];
 export default function Explore() {
   const navigate = useNavigate();
   const pageRef = useRef(null);
@@ -31,11 +37,12 @@ export default function Explore() {
           },
         })
         .from(".explore-heading", { y: 16, opacity: 0 })
-        .from(".wallory-hero", { y: 18, opacity: 0 }, "-=0.3")
+        .from(".explore-search", { y: 16, opacity: 0 }, "-=0.28")
+        .from(".explore-moods", { y: 12, opacity: 0 }, "-=0.26")
         .from(
           ".explore-grid > *",
-          { y: 18, opacity: 0, stagger: 0.03 },
-          "-=0.28",
+          { y: 18, opacity: 0, stagger: 0.04 },
+          "-=0.25",
         );
     },
     { scope: pageRef },
@@ -47,39 +54,60 @@ export default function Explore() {
     <div ref={pageRef} className="min-h-dvh bg-canvas text-ink">
       <Nav />
       <main id="main-content">
-        <div className="explore-heading mx-auto flex max-w-7xl flex-col gap-1.5 px-4 pt-7 sm:px-6">
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Explore Wallpapers
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            Search any keyword or pick a curated category to open its
-            collection.
-          </p>
-        </div>
-        <HeroSwiper>
-          <SearchForm onSearch={openCategoryPage} />
-        </HeroSwiper>
         <section
-          aria-label="Wallpaper categories"
-          className="mx-auto max-w-7xl px-4 pt-6 sm:px-6"
+          aria-labelledby="explore-title"
+          className="border-b border-line bg-surface/40"
         >
-          <nav
-            aria-label="Popular wallpaper styles"
-            className="mb-5 flex flex-wrap items-center gap-2"
-          >
-            <span className="mr-1 text-xs font-medium text-muted">
-              Quick picks:
-            </span>
-            {WALLPAPER_MOODS.map((mood) => (
-              <Link
-                key={mood}
-                to={`/explore/${encodeURIComponent(mood)}`}
-                className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:border-brand/60 hover:bg-soft"
+          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+            <div className="explore-heading max-w-2xl">
+              <h1
+                id="explore-title"
+                className="font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl"
               >
-                {mood}
-              </Link>
-            ))}
-          </nav>
+                Explore Wallpapers
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+                Search any mood, color, or scene — or jump straight into a
+                curated wallpaper collection.
+              </p>
+            </div>
+            <div className="explore-search mt-6 max-w-2xl">
+              <SearchForm onSearch={openCategoryPage} />
+            </div>
+            <nav
+              aria-label="Popular wallpaper styles"
+              className="explore-moods mt-4 flex flex-wrap items-center gap-2"
+            >
+              <span className="mr-1 text-xs font-medium text-muted">
+                Quick picks:
+              </span>
+              {WALLPAPER_MOODS.map((mood) => (
+                <Link
+                  key={mood}
+                  to={`/explore/${encodeURIComponent(mood)}`}
+                  className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:border-brand/60 hover:bg-soft"
+                >
+                  {mood}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </section>
+        <section
+          aria-labelledby="explore-categories-heading"
+          className="mx-auto max-w-7xl px-4 pt-8 sm:px-6"
+        >
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h2
+              id="explore-categories-heading"
+              className="font-heading text-lg font-semibold text-ink sm:text-xl"
+            >
+              Browse Categories
+            </h2>
+            <p className="text-xs text-muted">
+              Curated high-resolution collections
+            </p>
+          </div>
           <div className="explore-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EXPLORE_CATEGORIES.map((title) => (
               <Card

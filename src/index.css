@@ -228,29 +228,6 @@ input[type="search"]::-webkit-search-cancel-button {
     background: var(--brand);
   }
 }
-.wallory-hero .swiper-pagination {
-  bottom: 1.625rem;
-  left: 1rem;
-  right: auto;
-  width: auto;
-  text-align: left;
-}
-@media (min-width: 640px) {
-  .wallory-hero .swiper-pagination {
-    bottom: 1.375rem;
-    left: 0;
-    right: 0;
-    width: 100%;
-    text-align: center;
-  }
-}
-.wallory-hero .swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.55);
-  opacity: 1;
-}
-.wallory-hero .swiper-pagination-bullet-active {
-  background: #ffffff;
-}
 .breadcrumb > ol > li + li::before {
   content: "/";
   content: "/" / "";
